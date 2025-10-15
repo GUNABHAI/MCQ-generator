@@ -1,0 +1,317 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background: #f7f7fb;
+  padding: 1rem;
+}
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.site-header nav button {
+  margin-left: 1rem;
+  color: #0366d6;
+  background: transparent;
+  border: 1px solid #0366d6;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+.ghost {
+  background: transparent;
+  color: #0366d6;
+}
+.quiz-app {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.start-screen {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(12, 15, 40, 0.06);
+  text-align: center;
+}
+.start-screen .difficulty {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.start-screen .count {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+.start-screen .count label {
+  font-weight: 600;
+  color: #333;
+}
+.start-screen .count input {
+  width: 84px;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+.diffBtn {
+  padding: 0.8rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5ee;
+  background: #f8fbff;
+  cursor: pointer;
+  font-weight: 600;
+}
+.diffBtn {
+  padding: 0.8rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5ee;
+  background: #f8fbff;
+  cursor: pointer;
+  font-weight: 600;
+  --scale: 1;
+  transform: scale(var(--scale));
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    background-color 0.25s ease;
+}
+.diffBtn:hover {
+  background: #e6f0ff;
+  --scale: 1.25;
+  background-color: rgb(72, 60, 243);
+  transition: 0.5s;
+}
+.diffBtn.selected {
+  background: #0366d6;
+  color: #fff;
+  border-color: #0366d6;
+  --scale: 1.15;
+}
+
+/* small pulse animation to hint user to select difficulty */
+.start-screen.pulse {
+  animation: hintPulse 0.6s ease;
+}
+@keyframes hintPulse {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.hidden {
+  display: none !important;
+}
+.quiz-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.meta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.timer {
+  background: #111;
+  color: #fff;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.counter {
+  color: #444;
+}
+.quiz-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(12, 15, 40, 0.06);
+  min-height: 140px;
+}
+.choices {
+  list-style: none;
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.choices li {
+  border: 1px solid #e6e9ef;
+  padding: 0.6rem;
+  border-radius: 8px;
+  background: #fcfdff;
+  cursor: pointer;
+}
+.choices li.selected {
+  background: #0366d6;
+  color: #fff;
+  border-color: #0366d6;
+}
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+.btn {
+  background: #f1f5fb;
+  color: #111;
+  border: 1px solid #cbd5ee;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn.primary {
+  background: #0366d6;
+  color: #fff;
+  border-color: #0366d6;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.result {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(12, 15, 40, 0.04);
+}
+
+/* form and footer fallback styles kept simple */
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 360px;
+}
+input {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: #666;
+}
+
+/* fixed watermark at the bottom */
+.watermark {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  color: #333;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  pointer-events: none; /* make non-interactive */
+  z-index: 1000;
+}
+
+/* loader - spinner removed; overlay uses panel only */
+.loaderWrap {
+  display: none;
+}
+.loader {
+  display: none;
+}
+
+/* full-screen overlay */
+.overlayLoader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 12, 23, 0.55);
+  backdrop-filter: blur(6px) saturate(120%);
+  z-index: 2000;
+}
+
+/* Animated dot inside Generate button (inspired by provided snippet) */
+.arrowWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 6px;
+}
+
+/* overlay content wrapper and retry panel */
+.overlayContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+.overlayPanel {
+  max-width: 420px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+.overlayPanel p {
+  margin-bottom: 0.75rem;
+  color: #111;
+  font-weight: 600;
+}
+.overlayActions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.overlayActions .btn {
+  padding: 0.5rem 0.9rem;
+}
+.overlayActions .btn.primary {
+  background: #0366d6;
+  color: #fff;
+  border-color: #0366d6;
+}
+.arrow {
+  color: #0366d6;
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1), color 0.4s ease;
+  width: 20px;
+  height: 20px;
+}
+.site-header nav button {
+  transition: background-color 0.45s ease, color 0.45s ease,
+    border-color 0.45s ease;
+}
+.site-header nav button:hover {
+  background: #0366d6; /* blue background on hover */
+  color: #fff; /* text becomes white */
+  border-color: #0366d6;
+}
+.site-header nav button:hover .arrow {
+  transform: translateX(12px); /* arrow moves forward */
+  color: #fff; /* arrow color follows the text */
+}
