@@ -2,78 +2,91 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Website</title>
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-  <header class="site-header">
-    <h1>MCQ Generator</h1>
-    <nav>
-      <button id="btnGenerate" class="ghost">
-        <span class="btnLabel">Generate Quiz</span>
-        <span class="arrowWrap" aria-hidden="true">
-          <!-- simple right arrow SVG -->
-          <svg class="arrow" width="28" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-      </button>
-    </nav>
-  </header>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>My Website</title>
+        <link rel="stylesheet" href="css/styles.css">
+      
+        </head>
+        <body>
+          <header class="site-header">
+            <div class="landing-container">              
+                   <div class="holographic-container">
+    <div class="holographic-card">
+             <h2>MCQ Generator</h2>
+                  </div>
+</div>
 
-  <main>
-    <!-- Start screen: ask difficulty first -->
-    <section id="startScreen" class="start-screen">
-      <h2>Choose difficulty</h2>
-      <p>Select how hard you'd like the quiz to be.</p>
-      <div class="difficulty">
-        <button class="diffBtn" data-diff="easy">Easy</button>
-        <button class="diffBtn" data-diff="medium">Medium</button>
-        <button class="diffBtn" data-diff="hard">Hard</button>
-      </div>
-      <div class="count">
-        <label for="qCount">Number of questions</label>
-        <input id="qCount" type="number" min="1" max="50" value="3">
-      </div>
-    </section>
-
-    <section id="quizApp" class="quiz-app" hidden>
-      <div class="quiz-header">
-        <div class="meta">
-          <div id="timer" class="timer" aria-live="polite">--:--</div>
-          <div id="qCounter" class="counter">Question <span id="currentNum">0</span> / <span id="totalNum">0</span></div>
-        </div>
-      </div>
-
-      <div id="quizCard" class="quiz-card">
-        <h2 id="questionText">Press "Generate Quiz" to start</h2>
-        <ul id="choices" class="choices" role="list"></ul>
-      </div>
-
-      <div class="controls">
-        <button id="prevBtn" class="btn" disabled>Previous</button>
-        <button id="nextBtn" class="btn" disabled>Next</button>
-        <button id="submitBtn" class="btn primary" disabled>Submit</button>
-        <button id="resetBtn" class="btn" type="button">Reset</button>
-      </div>
-
-      <div id="result" class="result" aria-live="polite" hidden></div>
-    </section>
-  </main>
-
-  <footer>
-    
-  </footer>
-    <p class="watermark">&copy; <span id="year"></span> BGS STUDIOUS</p>
-  <script src="js/groq.js"></script>
-  <script src="js/script.js"></script>
-        </div>
-      </div>
-    </div>
+                  <nav>
+                        <button id="btnGenerate" class="ghost">
+                        
+                                <span class="btnLabel">Generate Quiz</span>
+                                        <span class="arrowWrap" aria-hidden="true">
+                                                  <!-- simple right arrow SVG -->
+                                                            <svg class="arrow" width="28" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                                        <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                                                    <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                                                              </svg>
+                                                                                                      </span>
+                                                                                        
+                                                                                                            </button>
+                                                                                                                </nav>
+                                                                                                                  </header>
+                                                                                                                  
+                                                                                                                    <main>
+                                                                                                                        <!-- Start screen: ask difficulty first -->
+                                                                                                                            <section id="startScreen" class="start-screen">
+                                                                                                                                  <h2>Choose difficulty</h2>
+                                                                                                                                        <p>Select how hard you'd like the quiz to be.</p>
+                                                                                                                                              <div class="difficulty">
+                                                                                                                                                      <button class="diffBtn" data-diff="easy">Easy</button>
+                                                                                                                                                              <button class="diffBtn" data-diff="medium">Medium</button>
+                                                                                                                                                                      <button class="diffBtn" data-diff="hard">Hard</button>
+                                                                                                                                                                            </div>
+                                                                                                                                                                                  <div class="count">
+                                                                                                                                                                                          <label for="qCount">Number of questions</label>
+                                                                                                                                                                                                  <input id="qCount" type="number" min="1" max="30" value="3">
+                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                            </section>
+                                                                                                                                                                                                            
+                                                                                                                                                                                                                <section id="quizApp" class="quiz-app" hidden>
+                                                                                                                                                                                                                      <div class="quiz-header">
+                                                                                                                                                                                                                              <div class="meta">
+                                                                                                                                                                                                                                        <div id="timer" class="timer" aria-live="polite">--:--</div>
+                                                                                                                                                                                                                                                  <div id="qCounter" class="counter">Question <span id="currentNum">0</span> / <span id="totalNum">0</span></div>
+                                                                                                                                                                                                                                                          </div>
+                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                      <div id="quizCard" class="quiz-card">
+                                                                                                                                                                                                                                                                              <h2 id="questionText">Press "Generate Quiz" to start</h2>
+                                                                                                                                                                                                                                                                                      <ul id="choices" class="choices" role="list"></ul>
+                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                                  <div class="controls">
+                                                                                                                                                                                                                                                                                                          <button id="prevBtn" class="btn" disabled>Previous</button>
+                                                                                                                                                                                                                                                                                                                  <button id="nextBtn" class="btn" disabled>Next</button>
+                                                                                                                                                                                                                                                                                                                          <button id="submitBtn" class="btn primary" disabled>Submit</button>
+                                                                                                                                                                                                                                                                                                                                  <button id="resetBtn" class="btn" type="button">Reset</button>
+                                                                                                                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                              <div id="result" class="result" aria-live="polite" hidden></div>
+                                                                                                                                                                                                                                                                                                                                                  </section>
+                                                                                                                                                                                                                                                                                                                                                  <div id="loaderWrap" class="overlay" hidden>
+  <div id="overlayLoader">
+    <span class="loader">BGS STUDIOS...</span> 
   </div>
-</body>
-
-</body>
-</html>
+  </div>
+                                                                                                                                                                                                                                                                                                                                                    </main>
+                                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                                                                                                                      <footer>
+                                                                                                                                                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                                                                                                                                            </footer>
+                                                                                                                                                                                                                                                                                                                                                                <p class="watermark">&copy; <span id="year"></span> BGS STUDIOS</p>
+                                                                                                                                                                                                                                                                                                                                                                  <script src="js/groq.js"></script>
+                                                                                                                                                                                                                                                                                                                                                                    <script src="js/script.js"></script>
+                                                                                                                                                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                                                                                                                                                                  </div>
+                                                                                                                                                                                                                                                                                                                                                                                      </div>
+                                                                                                                                                                                                                                                                                                                                                                                        </div>                                                                                                                                                           
+                                                                                                                                                                                                                                                                                                                                                                                           </body>
+                                                                                                                                                                                                                                                                                                                                                                                        </body>
+                                                                                                                                                                                                                                                                                                                                                                                        </html>
