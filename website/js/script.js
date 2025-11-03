@@ -194,9 +194,8 @@ document.addEventListener("DOMContentLoaded", () => {
     } finally {
       clearTimeout(id);
     }
-  }
+  } // Elements
 
-  // Elements
   const btnGenerate = document.getElementById("btnGenerate");
   const startScreen = document.getElementById("startScreen");
   const quizApp = document.getElementById("quizApp");
@@ -226,9 +225,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (diagLogs) diagLogs.textContent = line + (diagLogs.textContent || "");
       console.log("[DIAG]", msg);
     } catch (e) {}
-  }
+  } // Retry wiring
 
-  // Retry wiring
   let __retryResolve = null;
   let __retryRequested = false;
   if (retryBtn)
@@ -240,9 +238,8 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelBtn.addEventListener("click", () => {
       __retryRequested = false;
       if (__retryResolve) __retryResolve();
-    });
+    }); // Difficulty buttons
 
-  // Difficulty buttons
   diffButtons.forEach((btn) =>
     btn.addEventListener("click", (e) => {
       const diff = e.currentTarget.dataset.diff;
@@ -253,9 +250,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const label = btnGenerate.querySelector(".btnLabel");
       if (label) label.textContent = "Start Quiz";
     })
-  );
+  ); // Timer and UI helpers
 
-  // Timer and UI helpers
   let questionTimerId = null,
     questionTimeLeft = 0;
   const timerProgressEl = document.getElementById("timerProgress");
@@ -403,9 +399,8 @@ document.addEventListener("DOMContentLoaded", () => {
     easy: { questions: sampleQuestions },
     medium: { questions: sampleQuestions },
     hard: { questions: sampleQuestions },
-  };
+  }; // Generate button flow
 
-  // Generate button flow
   btnGenerate.addEventListener("click", () => {
     if (!state.selectedDifficulty) {
       startScreen.classList.add("pulse");
@@ -414,9 +409,8 @@ document.addEventListener("DOMContentLoaded", () => {
         startScreen.classList.remove("pulse");
       }, 1000);
       return;
-    }
+    } // --- MODIFICATION 1: Create a unique ID for this specific quiz attempt ---
 
-    // --- MODIFICATION 1: Create a unique ID for this specific quiz attempt ---
     currentQuizAttemptId++;
     const thisAttemptId = currentQuizAttemptId;
 
@@ -429,8 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     startScreen.hidden = true;
     resultEl.hidden = true;
-    if (loaderWrap) loaderWrap.hidden = false;
-
+    if (loaderWrap) loaderWrap.hidden = false; // if (overlayLoader) overlayLoader.hidden = false; // <-- REMOVED THIS LINE
     (async () => {
       const LOAD_MS = 6000;
       const startTs = Date.now();
@@ -512,12 +505,10 @@ document.addEventListener("DOMContentLoaded", () => {
       } finally {
         const elapsed = Date.now() - startTs;
         const remaining = Math.max(0, LOAD_MS - elapsed);
-        await new Promise((r) => setTimeout(r, remaining));
+        await new Promise((r) => setTimeout(r, remaining)); // --- MODIFICATION 2: Check if this is still the active quiz attempt before hiding the loader ---
 
-        // --- MODIFICATION 2: Check if this is still the active quiz attempt before hiding the loader ---
         if (thisAttemptId === currentQuizAttemptId) {
-          if (loaderWrap) loaderWrap.hidden = true;
-          if (overlayLoader) overlayLoader.hidden = true;
+          if (loaderWrap) loaderWrap.hidden = true; // if (overlayLoader) overlayLoader.hidden = true; // <-- REMOVED THIS LINE
           btnGenerate.disabled = false;
         }
       }
@@ -531,7 +522,8 @@ document.addEventListener("DOMContentLoaded", () => {
     state.selections = {};
     state.current = 0;
     state.timeLeft = 0;
-    if (loaderWrap) loaderWrap.hidden = true;
+    if (loaderWrap) loaderWrap.hidden = true; // if (overlayLoader) overlayLoader.hidden = true; // <-- REMOVED THIS LINE
+    if (overlayPanel) overlayPanel.hidden = true; // Hide this panel
     btnGenerate.disabled = false;
     totalNum.textContent = "0";
     currentNum.textContent = "0";
@@ -543,23 +535,109 @@ document.addEventListener("DOMContentLoaded", () => {
     if (label) label.textContent = "Generate Quiz";
   });
 
-  function submitQuiz() {
-    clearInterval(state.timerId);
-    stopQuestionTimer();
-    const total = state.questions.length;
-    let correct = 0;
-    state.questions.forEach((q) => {
-      if (state.selections[q.id] === q.answer) correct += 1;
-    });
-    resultEl.hidden = false;
-    resultEl.innerHTML = `<strong>Result:</strong> ${correct} / ${total} correct`;
-    prevBtn.disabled = true;
-    nextBtn.disabled = true;
-    submitBtn.disabled = true;
-  }
+  function submitQuiz() {clearInterval(state.timerId);
+    stopQuestionTimer();
 
-  // Init
-  totalNum.textContent = "0";
-  currentNum.textContent = "0";
-  timerEl.textContent = formatTime(0);
-});
+    const total = state.questions.length;
+    let correct = 0;
+    const reviewHtml = state.questions
+      .map((q, i) => {
+        const userIdx = state.selections[q.id];
+        const correctIdx = q.answer;
+        const userAnswer =
+          userIdx !== undefined ? q.choices[userIdx] : "No Answer";
+        const correctAnswer = q.choices[correctIdx];
+        const isCorrect = userIdx === correctIdx;
+
+        if (isCorrect) correct += 1;
+
+        const sanitize = (s) => s.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+        if (isCorrect) {
+          return `
+            <div class="answer-item">
+              <p class="question">${i + 1}. ${sanitize(q.question)}</p>
+              <p class="your-answer correct">Your Answer: ${sanitize(
+                userAnswer
+              )} ✔</p>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="answer-item">
+              <p class="question">${i + 1}. ${sanitize(q.question)}</p>
+              <p class="your-answer incorrect">Your Answer: ${sanitize(
+                userAnswer
+              )} ✘</p>
+              <p class="correct-answer">Correct Answer: ${sanitize(
+                correctAnswer
+              )}</p>
+            </div>
+          `;
+        }
+      })
+      .join("");
+
+    const percentage = total > 0 ? (correct / total) * 100 : 0;
+    let message = "Good Effort!";
+    let scoreClass = "score-visual";
+
+    if (percentage === 100) {
+      message = "Perfect Score!";
+    } else if (percentage >= 70) {
+      message = "Great Job!";
+    } else if (percentage < 40) {
+      message = "Keep Practicing!";
+      scoreClass += " low";
+    }
+
+    resultEl.hidden = false;
+    resultEl.innerHTML = `
+      <div class="result-card">
+        <h1>Quiz Complete!</h1>
+        <div class="${scoreClass}">${correct}/${total}</div>
+        <p class="performance-message">${message}</p>
+        
+        <div class="cta-buttons">
+          <button id="homeBtn" class="cta-secondary">Home</button>
+          <button id="retryBtnNew" class="cta-primary">Retry Quiz</button>
+        </div>
+        
+        <button class="review-toggle" id="reviewToggleBtn">
+          Review Your Answers ▼
+        </button>
+
+        <div class="answers-list" id="reviewSection" style="display: none;">
+          ${reviewHtml}
+        </div>
+    </div>
+    `;
+
+    document.getElementById("retryBtnNew").addEventListener("click", () => {
+      if (resetBtn) resetBtn.click();
+    });
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      if (resetBtn) resetBtn.click();
+    });
+    document.getElementById("reviewToggleBtn").addEventListener("click", toggleReview);
+
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+    submitBtn.disabled = true;
+}
+function toggleReview() {
+  const reviewSection = document.getElementById("reviewSection");
+  const toggleButton = document.getElementById("reviewToggleBtn");
+  if (!reviewSection || !toggleButton) return;
+
+  if (
+    reviewSection.style.display === "none" ||
+    reviewSection.style.display === ""
+  ) {
+    reviewSection.style.display = "block";
+    toggleButton.innerHTML = "Hide Answers ▲";
+  } else {
+    reviewSection.style.display = "none";
+    toggleButton.innerHTML = "Review Your Answers ▼";
+  }
+}});

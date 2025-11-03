@@ -7,10 +7,10 @@
 .landing-container {
   display: flex;
   justify-content: center; /* Centers items horizontally */
-  align-items: center;     /* Centers items vertically */
-  min-height: 10vh; 
-  margin-bottom: 100px;     /* Makes the container fill the screen height */
-  gap: 3rem;               /* Adds space between the card and the button */
+  align-items: center; /* Centers items vertically */
+  min-height: 10vh;
+  margin-bottom: 100px; /* Makes the container fill the screen height */
+  gap: 3rem; /* Adds space between the card and the button */
 }
 .holographic-container {
   display: flex;
@@ -40,18 +40,13 @@
 }
 
 .holographic-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -50%;
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(
-    0deg, 
-    transparent, 
-    transparent 30%, 
-    #0366d6 
-  );
+  background: linear-gradient(0deg, transparent, transparent 30%, #0366d6);
   transform: rotate(-45deg);
   transition: all 0.5s ease;
   opacity: 0;
@@ -60,7 +55,7 @@
 .holographic-card:hover {
   transform: scale(1.05);
   cursor: none;
-  box-shadow: 0 0 20px #0366d6;;
+  box-shadow: 0 0 20px #0366d6;
 }
 
 .holographic-card:hover::before {
@@ -71,7 +66,7 @@ body {
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
     sans-serif;
   line-height: 1.6;
-  color: #222;
+  color: #e1e1e1;
   background: #111;
   padding: 1rem;
 }
@@ -104,12 +99,13 @@ body {
   margin: 0 auto;
 }
 .start-screen {
+  cursor: default;
   max-width: 640px;
   margin: 2rem auto;
   padding: 2rem;
-  background: #fff;
+  background: #393939;
   border-radius: 8px;
-  box-shadow: 0 6px 18px rgba(12, 15, 40, 0.06);
+  box-shadow: 1px 1px 20px #0366d6;
   text-align: center;
 }
 .start-screen .difficulty {
@@ -128,7 +124,7 @@ body {
 }
 .start-screen .count label {
   font-weight: 600;
-  color: #333;
+  color: #0366d6;
 }
 .start-screen .count input {
   width: 84px;
@@ -136,26 +132,20 @@ body {
   border-radius: 6px;
   border: 1px solid #ddd;
 }
-#btnGenerate{
-  position: absolute; 
+#btnGenerate {
+  position: absolute;
   right: 10px;
   margin: auto;
   top: 28px;
-  transition: .5s;
+  transition: 0.5s;
 }
+
 .diffBtn {
   padding: 0.8rem 1.1rem;
   border-radius: 8px;
+  background: #333;
+  color: #f1f1f1;
   border: 1px solid #cbd5ee;
-  background: #f8fbff;
-  cursor: pointer;
-  font-weight: 600;
-}
-.diffBtn {
-  padding: 0.8rem 1.1rem;
-  border-radius: 8px;
-  border: 1px solid #cbd5ee;
-  background: #f8fbff;
   cursor: pointer;
   font-weight: 600;
   --scale: 1;
@@ -211,60 +201,16 @@ body {
   padding: 0.4rem 0.6rem;
   border-radius: 6px;
   font-weight: 600;
-}
-/* --- ADD THESE NEW RULES --- */
-.loader {
-  justify-content: center;
-  align-items: center;
-  font-size: 48px;
-  display: inline-block;
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: bold;
-  color: #FFF;
-  letter-spacing: 2px;
-  position: relative;
-  box-sizing: border-box;
-}
-.loader::after {
-  content: 'BGS STUDIOS...'; /* Make sure this matches the HTML text */
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: #263238; /* A dark color for the overlay text */
-  text-shadow: 0 0 1px #FFF; /* Optional: gives a slight glow */
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  box-sizing: border-box;
-  animation: animloader 6s linear infinite;
+  cursor: progress;
 }
 
-@keyframes animloader {
-  0% {
-    height: 100%;
-  }
-  100% {
-    height: 0%;
-  }
-}
-.overlay {
-  position: fixed; /* Sit on top of all other content */
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.75); /* Dark, semi-transparent background */
-  display: flex;
-  justify-content: center; /* Horizontally center the content (your loader) */
-  align-items: center;     /* Vertically center the content (your loader) */
-  z-index: 1000;           /* Ensure it's on the very top layer */
-}
 .selection-error {
-  box-shadow: 0 0 0 3px #d43939;
+  box-shadow: 1px 1px 20px #ea0404;
   transition: 1s; /* This will apply to your .quiz-card */
 }
 .counter {
   color: #444;
+  cursor: default;
 }
 .quiz-card {
   background: #0366d6;
@@ -272,13 +218,14 @@ body {
   border-radius: 8px;
   box-shadow: 0 6px 18px rgba(12, 15, 40, 0.06);
   min-height: 140px;
-
+  cursor: default;
 }
 .choices {
   list-style: none;
   margin-top: 0.75rem;
   display: grid;
   gap: 0.5rem;
+  color: black;
 }
 .choices li {
   border: 1px solid #e6e9ef;
@@ -299,28 +246,41 @@ body {
   margin-top: 1rem;
 }
 .btn {
+  margin: 7px;
   background: #f1f5fb;
   color: #111;
   border: 1px solid #cbd5ee;
   padding: 0.6rem 1rem;
   border-radius: 6px;
   cursor: pointer;
+  --scale: 1;
+  transform: scale(var(--scale));
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    background-color 0.25s ease;
+}
+.btn:hover {
+  --scale: 1.25;
+  background-color: #161616;
+  transition: 0.5s;
+  color: #fff;
 }
 .btn.primary {
   background: #0366d6;
   color: #fff;
   border-color: #0366d6;
+  --scale: 1;
+  transform: scale(var(--scale));
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    background-color 0.25s ease;
+}
+.btn.primary:hover {
+  --scale: 1.25;
+  background-color: #00a6ff;
+  transition: 0.5s;
 }
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-.result {
-  margin-top: 1rem;
-  padding: 1rem;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 6px 18px rgba(12, 15, 40, 0.04);
 }
 
 /* form and footer fallback styles kept simple */
@@ -356,8 +316,6 @@ footer {
   z-index: 1000;
 }
 
-
-
 /* Animated dot inside Generate button (inspired by provided snippet) */
 .arrowWrap {
   display: inline-flex;
@@ -386,4 +344,120 @@ footer {
 .site-header nav button:hover .arrow {
   transform: translateX(12px); /* arrow moves forward */
   color: #fff; /* arrow color follows the text */
+}
+#result {
+  margin: auto;
+  margin-top: 250px;
+  display: flex;
+  cursor: default;
+  justify-content: center;
+  background-color: #06b225;
+  border-radius: 12px;
+  box-shadow: 0 0px 16px rgb(3, 187, 228);
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+  margin-top: 1rem;
+  font: 700 20px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    sans-serif;
+}
+.result-card h1 {
+  color: #f3f5f2;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.score-visual {
+  font-size: 56px;
+  font-weight: bold;
+  color: #0216ee;
+  margin: 10px 0;
+}
+.score-visual.low {
+  color: #fa1e1e;
+}
+.performance-message {
+  font-size: 18px;
+  color: #ccc;
+  margin-bottom: 24px;
+}
+.cta-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.cta-buttons button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cta-primary {
+  background-color: #0366d6;
+  color: white;
+  --scale: 1;
+  transform: scale(var(--scale));
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    background-color 0.25s ease;
+}
+
+.cta-primary:hover {
+  --scale: 1.25;
+  background-color: #07aef6;
+  transition: 0.5s;
+}
+
+.cta-secondary {
+  background-color: #120101;
+  color: #f1f1f1;
+  --scale: 1;
+  transform: scale(var(--scale));
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+    background-color 0.25s ease;
+}
+.cta-secondary:hover {
+  --scale: 1.25;
+  background-color: #292828;
+  transition: 0.5s;
+}
+.review-toggle {
+  background: none;
+  border: none;
+  color: #0366d6;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.answers-list {
+  text-align: left;
+  margin-top: 20px;
+  border-top: 1px solid #444;
+}
+.answer-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #444;
+}
+.answer-item p {
+  margin: 4px 0;
+  color: #f1f1f1;
+}
+.answer-item .question {
+  font-weight: bold;
+}
+.answer-item .your-answer.correct {
+  color: #06dce8;
+}
+.answer-item .your-answer.incorrect {
+  color: #f44336;
+  text-decoration: line-through;
+  font-weight: 900;
+}
+.answer-item .correct-answer {
+  color: #00090b;
+  font-weight: 900;
 }

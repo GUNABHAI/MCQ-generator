@@ -15,8 +15,3 @@ Files
 - `index.html` — main HTML page
 - `css/styles.css` — styles
 - `js/script.js` — JavaScript behaviors
-
-Next steps
-
-- Replace content and styles with your own.
-- Add build tooling if needed (Vite, Webpack, etc.).

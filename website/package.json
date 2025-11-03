@@ -1,9 +1,0 @@
-{
-  "name": "my-website",
-  "version": "1.0.0",
-  "description": "Starter static site (HTML/CSS/JS)",
-  "scripts": {
-    "start": "npx live-server --port=8000"
-  },
-  "devDependencies": {}
-}
