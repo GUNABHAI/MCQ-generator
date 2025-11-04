@@ -216,16 +216,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const totalNum = document.getElementById("totalNum");
   const timerEl = document.getElementById("timer");
   const resultEl = document.getElementById("result");
-  const diagLogs = document.getElementById("diagLogs");
-
-  function logDiag(msg) {
-    try {
-      const now = new Date().toISOString();
-      const line = `[${now}] ${msg}\n`;
-      if (diagLogs) diagLogs.textContent = line + (diagLogs.textContent || "");
-      console.log("[DIAG]", msg);
-    } catch (e) {}
-  } // Retry wiring
 
   let __retryResolve = null;
   let __retryRequested = false;
@@ -238,19 +228,32 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelBtn.addEventListener("click", () => {
       __retryRequested = false;
       if (__retryResolve) __retryResolve();
-    }); // Difficulty buttons
+    });
+    
+// Difficulty buttons
+const quizCard = document.querySelector(".quiz-card");
 
-  diffButtons.forEach((btn) =>
-    btn.addEventListener("click", (e) => {
-      const diff = e.currentTarget.dataset.diff;
-      state.selectedDifficulty = diff;
-      diffButtons.forEach((b) => b.classList.remove("selected"));
-      e.currentTarget.classList.add("selected");
-      startScreen.classList.remove("selection-error"); // <-- MODIFIED: Remove red border on selection
-      const label = btnGenerate.querySelector(".btnLabel");
-      if (label) label.textContent = "Start Quiz";
-    })
-  ); // Timer and UI helpers
+diffButtons.forEach((btn) =>
+  btn.addEventListener("click", (e) => {
+    const diff = e.currentTarget.dataset.diff;
+    state.selectedDifficulty = diff;
+
+    // Remove previous selections
+    diffButtons.forEach((b) => b.classList.remove("selected"));
+    e.currentTarget.classList.add("selected");
+
+    // Remove error if any
+    startScreen.classList.remove("selection-error");
+
+    // Change button label
+    const label = btnGenerate.querySelector(".btnLabel");
+    if (label) label.textContent = "Start Quiz";
+
+    // 🔹 Add box-shadow effect to quiz card
+    quizCard.classList.add("active");
+  })
+);
+// Timer and UI helpers
 
   let questionTimerId = null,
     questionTimeLeft = 0;
