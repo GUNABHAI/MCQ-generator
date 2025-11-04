@@ -216,6 +216,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const totalNum = document.getElementById("totalNum");
   const timerEl = document.getElementById("timer");
   const resultEl = document.getElementById("result");
+  const diagLogs = document.getElementById("diagLogs");
+
+  function logDiag(msg) {
+    try {
+      const now = new Date().toISOString();
+      const line = `[${now}] ${msg}\n`;
+      if (diagLogs) diagLogs.textContent = line + (diagLogs.textContent || "");
+      console.log("[DIAG]", msg);
+    } catch (e) {}
+  } // Retry wiring
 
   let __retryResolve = null;
   let __retryRequested = false;
@@ -228,32 +238,19 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelBtn.addEventListener("click", () => {
       __retryRequested = false;
       if (__retryResolve) __retryResolve();
-    });
-    
-// Difficulty buttons
-const quizCard = document.querySelector(".quiz-card");
+    }); // Difficulty buttons
 
-diffButtons.forEach((btn) =>
-  btn.addEventListener("click", (e) => {
-    const diff = e.currentTarget.dataset.diff;
-    state.selectedDifficulty = diff;
-
-    // Remove previous selections
-    diffButtons.forEach((b) => b.classList.remove("selected"));
-    e.currentTarget.classList.add("selected");
-
-    // Remove error if any
-    startScreen.classList.remove("selection-error");
-
-    // Change button label
-    const label = btnGenerate.querySelector(".btnLabel");
-    if (label) label.textContent = "Start Quiz";
-
-    // 🔹 Add box-shadow effect to quiz card
-    quizCard.classList.add("active");
-  })
-);
-// Timer and UI helpers
+  diffButtons.forEach((btn) =>
+    btn.addEventListener("click", (e) => {
+      const diff = e.currentTarget.dataset.diff;
+      state.selectedDifficulty = diff;
+      diffButtons.forEach((b) => b.classList.remove("selected"));
+      e.currentTarget.classList.add("selected");
+      startScreen.classList.remove("selection-error"); // <-- MODIFIED: Remove red border on selection
+      const label = btnGenerate.querySelector(".btnLabel");
+      if (label) label.textContent = "Start Quiz";
+    })
+  ); // Timer and UI helpers
 
   let questionTimerId = null,
     questionTimeLeft = 0;
@@ -283,7 +280,7 @@ diffButtons.forEach((btn) =>
         if (state.current < state.questions.length - 1) {
           state.current += 1;
           updateUI();
-        } else submitQuiz();
+        }
       }
     }, 250);
   }
@@ -315,9 +312,12 @@ diffButtons.forEach((btn) =>
   }
 
   function getDurationForQuestions(numQuestions) {
-    if (numQuestions >= 0 && numQuestions <= 5) {
+    if (numQuestions >= 0 && numQuestions <= 3) {
+      return 3 * 60;
+    }else if (numQuestions >  3 && numQuestions <= 5 ) {
       return 5 * 60;
-    } else if (numQuestions > 5 && numQuestions <= 10) {
+    }
+     else if (numQuestions > 5 && numQuestions <= 10) {
       return 10 * 60;
     } else if (numQuestions > 10 && numQuestions <= 20) {
       return 20 * 60;
@@ -330,6 +330,7 @@ diffButtons.forEach((btn) =>
 
   function startQuiz(questions, durationSeconds) {
     if (quizApp) quizApp.hidden = false;
+     if (resultEl) resultEl.hidden = true; 
     state.questions = questions.slice();
     state.current = 0;
     state.selections = {};
@@ -425,7 +426,11 @@ diffButtons.forEach((btn) =>
     const duration = getDurationForQuestions(count);
 
     startScreen.hidden = true;
-    resultEl.hidden = true;
+  if (resultEl) {
+  resultEl.hidden = true;             
+    resultEl.innerHTML = "";            
+}
+if (loaderWrap) loaderWrap.hidden = false;
     if (loaderWrap) loaderWrap.hidden = false; // if (overlayLoader) overlayLoader.hidden = false; // <-- REMOVED THIS LINE
     (async () => {
       const LOAD_MS = 6000;
@@ -594,7 +599,7 @@ diffButtons.forEach((btn) =>
       scoreClass += " low";
     }
 
-    resultEl.hidden = false;
+    resultEl.hidden=false;
     resultEl.innerHTML = `
       <div class="result-card">
         <h1>Quiz Complete!</h1>
