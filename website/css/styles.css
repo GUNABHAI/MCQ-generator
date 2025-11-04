@@ -16,13 +16,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #111;
+  background: #090909;
 }
 
 .holographic-card {
   width: auto;
   height:auto;
-  background: #111;
+  background: #090909;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -67,7 +67,7 @@ body {
     sans-serif;
   line-height: 1.6;
   color: #e1e1e1;
-  background: #111;
+  background: #090909;
   padding: 1rem;
 }
 .site-header {
@@ -196,7 +196,7 @@ body {
   align-items: center;
 }
 .timer {
-  background: #111;
+  background: #090909;
   color: #0366d6;
   padding: 0.4rem 0.6rem;
   border-radius: 6px;
@@ -232,7 +232,7 @@ body {
   margin-top: 0.75rem;
   display: grid;
   gap: 0.5rem;
-  color: black;
+  color: #090909;
 }
 .choices li {
   border: 1px solid #e6e9ef;
@@ -255,7 +255,7 @@ body {
 .btn {
   margin: 7px;
   background: #f1f5fb;
-  color: #111;
+  color: #090909;
   border: 1px solid #cbd5ee;
   padding: 0.6rem 1rem;
   border-radius: 6px;
@@ -267,7 +267,7 @@ body {
 }
 .btn:hover {
   --scale: 1.25;
-  background-color: #161616;
+  background-color: #090909;
   transition: 0.5s;
   color: #fff;
 }
