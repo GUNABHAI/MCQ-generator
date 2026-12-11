@@ -3,37 +3,40 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>McqTest</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>MCQ Test — BGS Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-/>
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 
 <body>
   <header class="site-header">
-    <div class="landing-container">
-      <div class="holographic-container">
-        <div class="holographic-card">
-          <h2 class="desktop">MCQ TEST</h2>
-          <img src="assets/logo.png" alt="MCQ TEST" class="mobile" >
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="assets/logo.png" alt="BGS Studios logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MCQ TEST</span>
+          <span class="brand-sub">BGS Studios</span>
         </div>
       </div>
 
-      <nav>
-        <button id="btnGenerate" class="ghost">
+      <nav aria-label="Primary actions">
+        <button id="btnGenerate" class="nav-cta" type="button">
           <span class="btnLabel">Generate Quiz</span>
           <span class="arrowWrap" aria-hidden="true">
-            <!-- simple right arrow SVG -->
             <svg
               class="arrow"
-              width="28"
-              height="20"
+              width="18"
+              height="18"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
             >
               <path
                 d="M5 12h14"
@@ -56,89 +59,300 @@
     </div>
   </header>
 
-  <main>
-    <!-- Start screen: ask difficulty first -->
-    <section id="startScreen" class="start-screen">
-      <h2>Choose difficulty</h2>
-      <p>Select how hard you'd like the quiz to be.</p>
-
-      <div class="difficulty">
-        <button class="diffBtn" data-diff="easy">Easy</button>
-        <button class="diffBtn" data-diff="medium">Medium</button>
-        <button class="diffBtn" data-diff="hard">Hard</button>
+  <main class="page-main">
+    <!-- Start screen: configure difficulty and question count -->
+    <section id="startScreen" class="start-screen" aria-labelledby="startTitle">
+      <div class="start-head">
+        <span class="eyebrow">Assessment Builder</span>
+        <h1 id="startTitle">Configure your quiz</h1>
+        <p class="start-subtitle">
+          Choose a difficulty level and number of questions to begin a timed session.
+        </p>
       </div>
 
-      <div class="count">
-        <label for="qCount">Number of questions</label>
-        <input id="qCount" type="number" min="1" max="30" value="3" />
+      <p id="diffErrorHint" class="error-hint" role="alert" aria-live="polite">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+          <path d="M12 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="16.5" r="1" fill="currentColor" />
+        </svg>
+        Please select a difficulty level to continue.
+      </p>
+
+      <div class="section-block">
+        <span class="field-label">Difficulty level</span>
+        <div class="difficulty" role="group" aria-label="Difficulty level">
+          <button type="button" class="diffBtn" data-diff="easy">
+            <span class="diff-top">
+              <span class="diff-dot easy" aria-hidden="true"></span>
+              <span class="diff-name">Easy</span>
+            </span>
+            <span class="diff-desc">Core concepts &amp; fundamentals</span>
+          </button>
+
+          <button type="button" class="diffBtn" data-diff="medium">
+            <span class="diff-top">
+              <span class="diff-dot medium" aria-hidden="true"></span>
+              <span class="diff-name">Medium</span>
+            </span>
+            <span class="diff-desc">Applied logic &amp; problem solving</span>
+          </button>
+
+          <button type="button" class="diffBtn" data-diff="hard">
+            <span class="diff-top">
+              <span class="diff-dot hard" aria-hidden="true"></span>
+              <span class="diff-name">Hard</span>
+            </span>
+            <span class="diff-desc">Deep knowledge &amp; edge cases</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-block config-grid">
+        <div class="count-control">
+          <label for="qCount" class="field-label">Number of questions</label>
+          <div class="count-row">
+            <div class="stepper">
+              <button
+                type="button"
+                id="decCount"
+                class="stepper-btn"
+                aria-label="Decrease question count"
+              >
+                &minus;
+              </button>
+              <input
+                id="qCount"
+                type="number"
+                min="1"
+                max="30"
+                value="3"
+                inputmode="numeric"
+              />
+              <button
+                type="button"
+                id="incCount"
+                class="stepper-btn"
+                aria-label="Increase question count"
+              >
+                +
+              </button>
+            </div>
+
+            <div class="preset-group" aria-label="Quick question count presets">
+              <button type="button" class="preset-chip active" data-count="3">3</button>
+              <button type="button" class="preset-chip" data-count="5">5</button>
+              <button type="button" class="preset-chip" data-count="10">10</button>
+              <button type="button" class="preset-chip" data-count="20">20</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="session-summary" aria-live="polite">
+          <div class="summary-item">
+            <span class="summary-label">Difficulty</span>
+            <span id="summaryDiff" class="summary-value muted">Not selected</span>
+          </div>
+          <div class="summary-divider" aria-hidden="true"></div>
+          <div class="summary-item">
+            <span class="summary-label">Time limit</span>
+            <span id="summaryTime" class="summary-value">03:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-actions">
+        <button id="startQuizBtn" type="button" class="btn primary start-cta">
+          <span class="startCtaLabel">Generate Quiz</span>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
       </div>
     </section>
 
     <!-- Quiz Section -->
     <section id="quizApp" class="quiz-app" hidden>
-      <div class="quiz-header">
-        <div class="meta">
-          <div id="timer" class="timer" aria-live="polite">--:--</div>
-          <div id="qCounter" class="counter">
-            Question <span id="currentNum">0</span> /
-            <span id="totalNum">0</span>
+      <div id="quizStage" class="quiz-stage">
+        <div class="quiz-header">
+          <div class="quiz-status">
+            <span id="activeDiffBadge" class="diff-badge">Medium</span>
+            <div id="qCounter" class="counter">
+              Question <span id="currentNum">0</span> / <span id="totalNum">0</span>
+            </div>
+          </div>
+
+          <div class="meta">
+            <div
+              class="question-timer"
+              title="Time left for this question"
+              aria-label="Question countdown timer"
+            >
+              <svg class="timer-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <circle class="timer-track" cx="24" cy="24" r="20"></circle>
+                <circle id="timerProgress" class="timer-ring" cx="24" cy="24" r="20"></circle>
+              </svg>
+              <span id="questionTimerText">--</span>
+            </div>
+
+            <div class="timer-pill" title="Total quiz time remaining">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                <path
+                  d="M12 7v5l3 2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span id="timer" class="timer" aria-live="polite">--:--</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div id="quizCard" class="quiz-card">
-        <h2 id="questionText">Press "Generate Quiz" to start</h2>
-        <ul id="choices" class="choices" role="list"></ul>
-      </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
 
-      <div class="controls">
-        <button id="prevBtn" class="btn" disabled>Previous</button>
-        <button id="nextBtn" class="btn" disabled>Next</button>
-        <button id="submitBtn" class="btn primary" disabled>Submit</button>
-        <button id="resetBtn" class="btn" type="button">Reset</button>
+        <div id="quizCard" class="quiz-card">
+          <h2 id="questionText">Press "Generate Quiz" to start</h2>
+          <ul id="choices" class="choices" role="list"></ul>
+        </div>
+
+        <div class="controls">
+          <button id="resetBtn" class="btn ghost-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M3 12a9 9 0 1 0 3-6.7L3 8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M3 3v5h5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Reset
+          </button>
+
+          <div class="nav-controls">
+            <button id="prevBtn" class="btn secondary" type="button" disabled>Previous</button>
+            <button id="nextBtn" class="btn secondary" type="button" disabled>Next</button>
+            <button id="submitBtn" class="btn primary" type="button" disabled>Submit Quiz</button>
+          </div>
+        </div>
       </div>
 
       <div id="result" class="result" aria-live="polite" hidden></div>
     </section>
 
     <!-- Loader Overlay -->
-    <div id="loaderWrap" class="overlay" hidden>
-      <div id="overlayLoader">
-        <span class="loader">BGS STUDIOS...</span>
+    <div
+      id="loaderWrap"
+      class="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="loaderTitle"
+      hidden
+    >
+      <div class="overlay-card">
+        <div id="overlayLoader" class="loader-body">
+          <div class="loader-visual" aria-hidden="true">
+            <div class="spinner-ring"></div>
+            <img src="assets/logo.png" alt="" class="loader-logo" />
+          </div>
+          <h3 id="loaderTitle" class="loader">Preparing your assessment</h3>
+          <p class="loader-sub">Curating questions from BGS Studios...</p>
+        </div>
+
+        <div id="overlayPanel" class="overlay-panel" hidden>
+          <p class="overlay-warn">
+            The question server is taking longer than expected.
+          </p>
+          <div class="overlay-actions">
+            <button id="retryBtn" type="button" class="btn primary">Retry</button>
+            <button id="cancelBtn" type="button" class="btn secondary">
+              Use Offline Set
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer>
-    <p class="watermark">&copy; <span id="year"></span> BGS STUDIOS</p>
-    <ul class="social">
-    <div class="group">
-      <li data-tooltip="YouTube" style="--bg: #ff0000">
-        <a href="https://www.youtube.com/@GUNA272" target="_blank">
-          <i class="fa-brands fa-youtube"></i>
-        </a>
-      </li>
-      <li data-tooltip="Facebook" style="--bg: #1877f2">
-        <a href="https://www.facebook.com/share/172CD00Aei/
-" target="_blank">
-          <i class="fa-brands fa-facebook-f"></i>
-        </a>
-      </li>
-    </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="watermark">&copy; <span id="year"></span> BGS STUDIOS</p>
 
-    <div class="group">
-      <li data-tooltip="GitHub" style="--bg: green">
-        <a href="https://github.com/GUNABHAI" target="_blank">
-          <i class="fa-brands fa-github"></i>
-        </a>
-      </li>
-      <li data-tooltip="LinkedIn" style="--bg: #0077b5">
-        <a href="https://www.linkedin.com/in/bora-gunasekhar-a7ba44373/" target="_blank">
-          <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-      </li>
+      <ul class="social" aria-label="Social media links">
+        <li data-tooltip="YouTube" style="--bg: #ff0000">
+          <a
+            href="https://www.youtube.com/@AuViROx-elite"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+            </svg>
+          </a>
+        </li>
+        <li data-tooltip="Facebook" style="--bg: #1877f2">
+          <a
+            href="https://www.facebook.com/share/172CD00Aei/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V11H7.6v3h2.7v8h3.2Z" />
+            </svg>
+          </a>
+        </li>
+        <li data-tooltip="GitHub" style="--bg: #238636">
+          <a
+            href="https://in.linkedin.com/in/bora-gunasekhar-a7ba44373"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z" />
+            </svg>
+          </a>
+        </li>
+        <li data-tooltip="LinkedIn" style="--bg: #0a66c2">
+          <a
+            href="https://www.linkedin.com/in/bora-gunasekhar-a7ba44373/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.9 8.6a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM5 19.6V10h3.8v9.6H5Zm6.2-9.6h3.6v1.3h.1a4 4 0 0 1 3.6-1.9c3.8 0 4.5 2.5 4.5 5.8v4.4h-3.8v-3.9c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v4h-3.8V10Z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
     </div>
-  </ul>
   </footer>
 
   <script src="js/script.js"></script>
