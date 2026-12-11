@@ -19,7 +19,8 @@ A lightweight, responsive multiple-choice quiz web application built with vanill
   - **Per-question countdown ring** (`#timerProgress`, `#questionTimerText`) calculated as `Math.max(8, Math.floor(duration / count))` seconds, changing color as time runs low and automatically advancing to the next question when time expires (prior to the final question).
   - **Total quiz timer** (`#timer`) with low-time warning styling at `<= 30` seconds and automatic quiz submission at `00:00`.
   - Visual progress bar (`#progressBar`) and question counter (`Question X / Y`).
-- **Accessible Interactive Controls & Review**
+- **Theme & Accessibility**
+  - Interactive **Light / Dark mode toggle** (`#themeToggle`) in the header with `localStorage` (`mcq_theme`) persistence and zero-flash pre-paint restoration.
   - Keyboard-navigable option selection (`Enter` or `Space`) with `A`–`D` labels and radio indicators.
   - `Previous`, `Next`, `Submit Quiz` (enabled once all questions are answered), and `Reset` controls.
   - Results dashboard displaying score, accuracy percentage, correct/incorrect counts, performance feedback, `Home` and `Retry Quiz` actions, and an expandable answer-by-answer review (`#reviewSection`).
@@ -27,9 +28,9 @@ A lightweight, responsive multiple-choice quiz web application built with vanill
 ## Tech Stack
 
 - **Markup:** Semantic HTML5
-- **Styling:** CSS3 (CSS custom properties, Flexbox, Grid, responsive media queries, `prefers-reduced-motion` support)
-- **Logic:** Vanilla JavaScript (ES6+, Fetch API, `AbortController`, DOM APIs)
-- **Typography:** Google Fonts (`Inter` and `JetBrains Mono`) with system font fallbacks
+- **Styling:** CSS3 (light/dark CSS custom properties, Flexbox, Grid, responsive media queries, `prefers-reduced-motion` support)
+- **Logic:** Vanilla JavaScript (ES6+, Fetch API, `AbortController`, `localStorage`, DOM APIs)
+- **Typography:** Native system UI sans-serif and monospace stacks (`tabular-nums`)
 - **External APIs (Client-Side):**
   - [Open Trivia Database API](https://opentdb.com/) (`opentdb.com`)
   - [Sanity Content Lake Query API](https://www.sanity.io/) (optional, unconfigured by default)
@@ -50,7 +51,7 @@ MCQ-generator/
     ├── assets/
     │   └── logo.png          # BGS Studios brand logo (656x587 PNG)
     ├── css/
-    │   └── styles.css        # Dark-slate design system, components, and responsive rules
+    │   └── styles.css        # Light & dark theme design tokens, components, and responsive rules
     └── js/
         └── script.js         # State management, API fetching, timers, scoring, and DOM updates
 ```

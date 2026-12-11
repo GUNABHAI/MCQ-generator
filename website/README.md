@@ -8,9 +8,9 @@ For the full project overview, architecture, timer/scoring behavior, and reposit
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Semantic markup for the header, start configuration card (`#startScreen`), quiz stage (`#quizApp`), loader overlay (`#loaderWrap`), results area (`#result`), and footer |
-| `css/styles.css` | Responsive dark-slate theme, CSS custom properties, card/choice states, SVG timer styling, and `@media (max-width: 640px)` mobile rules |
-| `js/script.js` | Quiz state management, OpenTDB & optional Sanity fetching, local `sampleQuestions` fallback, total/per-question timers, scoring, and answer review |
+| `index.html` | Semantic markup for the header (`#themeToggle`, `#btnGenerate`), start configuration card (`#startScreen`), quiz stage (`#quizApp`), loader overlay (`#loaderWrap`), results area (`#result`), and footer |
+| `css/styles.css` | Light & dark theme CSS custom properties, card/choice states, SVG timer styling, and `@media (max-width: 640px)` mobile rules |
+| `js/script.js` | Theme persistence (`mcq_theme`), quiz state management, OpenTDB & optional Sanity fetching, local `sampleQuestions` fallback, total/per-question timers, scoring, and answer review |
 | `assets/logo.png` | BGS Studios brand logo (`656x587` PNG) used in the header badge and loading modal |
 | `.gitignore` | Ignore rules for `node_modules/`, `.env`, `.DS_Store`, `dist/`, `.idea/`, and `.vscode/` |
 
