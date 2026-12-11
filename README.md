@@ -28,7 +28,7 @@ A lightweight, responsive multiple-choice quiz web application built with vanill
 ## Tech Stack
 
 - **Markup:** Semantic HTML5
-- **Styling:** CSS3 (light/dark CSS custom properties, Flexbox, Grid, responsive media queries, `prefers-reduced-motion` support)
+- **Styling:** CSS3 (light/dark frosted-glass CSS custom properties, `backdrop-filter` glass components, Flexbox, Grid, responsive media queries, `prefers-reduced-motion` support)
 - **Logic:** Vanilla JavaScript (ES6+, Fetch API, `AbortController`, `localStorage`, DOM APIs)
 - **Typography:** Native system UI sans-serif and monospace stacks (`tabular-nums`)
 - **External APIs (Client-Side):**
@@ -51,7 +51,7 @@ MCQ-generator/
     ├── assets/
     │   └── logo.png          # BGS Studios brand logo (656x587 PNG)
     ├── css/
-    │   └── styles.css        # Light & dark theme design tokens, components, and responsive rules
+    │   └── styles.css        # Light & dark frosted-glass design tokens, components, and responsive rules
     └── js/
         └── script.js         # State management, API fetching, timers, scoring, and DOM updates
 ```
