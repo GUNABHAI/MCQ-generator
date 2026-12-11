@@ -197,6 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Elements
+  const themeToggle = document.getElementById("themeToggle");
   const btnGenerate = document.getElementById("btnGenerate");
   const startQuizBtn = document.getElementById("startQuizBtn");
   const startScreen = document.getElementById("startScreen");
@@ -257,6 +258,40 @@ document.addEventListener("DOMContentLoaded", () => {
       ? startQuizBtn.querySelector(".startCtaLabel")
       : null;
     if (cardLabel) cardLabel.textContent = text;
+  }
+
+  function applyTheme(theme) {
+    const nextTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    if (themeToggle) {
+      const isDark = nextTheme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+      const labelEl = themeToggle.querySelector(".theme-label");
+      if (labelEl) labelEl.textContent = isDark ? "Light" : "Dark";
+    }
+    try {
+      localStorage.setItem("mcq_theme", nextTheme);
+    } catch (e) {}
+  }
+
+  applyTheme(
+    document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light"
+  );
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? "dark"
+          : "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
   }
 
   // Question count stepper & presets
@@ -777,7 +812,6 @@ document.addEventListener("DOMContentLoaded", () => {
     resultEl.hidden = false;
     resultEl.innerHTML = `
       <div class="result-card">
-        <span class="result-eyebrow">Assessment Summary</span>
         <h1>Quiz Complete</h1>
         <div class="${scoreClass}">${correct}/${total}</div>
         <p class="performance-message">${message}</p>
