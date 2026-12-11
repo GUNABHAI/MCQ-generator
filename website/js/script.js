@@ -260,9 +260,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (cardLabel) cardLabel.textContent = text;
   }
 
-  function applyTheme(theme) {
+  function applyTheme(theme, disableTransitions = false) {
+    const rootEl = document.documentElement;
+    if (disableTransitions) {
+      rootEl.classList.add("theme-switching");
+    }
     const nextTheme = theme === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", nextTheme);
+    rootEl.setAttribute("data-theme", nextTheme);
     if (themeToggle) {
       const isDark = nextTheme === "dark";
       themeToggle.setAttribute("aria-pressed", String(isDark));
@@ -276,12 +280,17 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       localStorage.setItem("mcq_theme", nextTheme);
     } catch (e) {}
+    if (disableTransitions) {
+      void rootEl.offsetHeight;
+      rootEl.classList.remove("theme-switching");
+    }
   }
 
   applyTheme(
     document.documentElement.getAttribute("data-theme") === "dark"
       ? "dark"
-      : "light"
+      : "light",
+    false
   );
 
   if (themeToggle) {
@@ -290,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.documentElement.getAttribute("data-theme") === "dark"
           ? "dark"
           : "light";
-      applyTheme(current === "dark" ? "light" : "dark");
+      applyTheme(current === "dark" ? "light" : "dark", true);
     });
   }
 
