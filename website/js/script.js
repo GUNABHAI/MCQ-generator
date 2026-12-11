@@ -194,16 +194,24 @@ document.addEventListener("DOMContentLoaded", () => {
     } finally {
       clearTimeout(id);
     }
-  } // Elements
+  }
 
+  // Elements
   const btnGenerate = document.getElementById("btnGenerate");
+  const startQuizBtn = document.getElementById("startQuizBtn");
   const startScreen = document.getElementById("startScreen");
   const quizApp = document.getElementById("quizApp");
+  const quizStage = document.getElementById("quizStage");
   const diffButtons = Array.from(document.querySelectorAll(".diffBtn"));
   const qCountInput = document.getElementById("qCount");
+  const decCountBtn = document.getElementById("decCount");
+  const incCountBtn = document.getElementById("incCount");
+  const presetChips = Array.from(document.querySelectorAll(".preset-chip"));
+  const summaryDiff = document.getElementById("summaryDiff");
+  const summaryTime = document.getElementById("summaryTime");
+  const activeDiffBadge = document.getElementById("activeDiffBadge");
   const resetBtn = document.getElementById("resetBtn");
   const loaderWrap = document.getElementById("loaderWrap");
-  const overlayLoader = document.getElementById("overlayLoader");
   const overlayPanel = document.getElementById("overlayPanel");
   const retryBtn = document.getElementById("retryBtn");
   const cancelBtn = document.getElementById("cancelBtn");
@@ -215,6 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const currentNum = document.getElementById("currentNum");
   const totalNum = document.getElementById("totalNum");
   const timerEl = document.getElementById("timer");
+  const timerPill = document.querySelector(".timer-pill");
   const resultEl = document.getElementById("result");
   const diagLogs = document.getElementById("diagLogs");
 
@@ -225,46 +234,133 @@ document.addEventListener("DOMContentLoaded", () => {
       if (diagLogs) diagLogs.textContent = line + (diagLogs.textContent || "");
       console.log("[DIAG]", msg);
     } catch (e) {}
-  } // Retry wiring
+  }
 
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function setGenerateButtonsDisabled(disabled) {
+    if (btnGenerate) btnGenerate.disabled = disabled;
+    if (startQuizBtn) startQuizBtn.disabled = disabled;
+  }
+
+  function setGenerateButtonLabels(text) {
+    const navLabel = btnGenerate ? btnGenerate.querySelector(".btnLabel") : null;
+    if (navLabel) navLabel.textContent = text;
+    const cardLabel = startQuizBtn
+      ? startQuizBtn.querySelector(".startCtaLabel")
+      : null;
+    if (cardLabel) cardLabel.textContent = text;
+  }
+
+  // Question count stepper & presets
+  function syncCountUI(rawValue, commitInput = true) {
+    const parsed = parseInt(rawValue, 10);
+    const clamped = Number.isNaN(parsed)
+      ? 3
+      : Math.max(1, Math.min(30, parsed));
+    if (commitInput && qCountInput) qCountInput.value = String(clamped);
+    presetChips.forEach((chip) => {
+      chip.classList.toggle("active", Number(chip.dataset.count) === clamped);
+    });
+    if (summaryTime) {
+      summaryTime.textContent = formatTime(getDurationForQuestions(clamped));
+    }
+  }
+
+  if (decCountBtn && qCountInput) {
+    decCountBtn.addEventListener("click", () => {
+      const current = parseInt(qCountInput.value || "3", 10) || 3;
+      syncCountUI(Math.max(1, current - 1), true);
+    });
+  }
+
+  if (incCountBtn && qCountInput) {
+    incCountBtn.addEventListener("click", () => {
+      const current = parseInt(qCountInput.value || "3", 10) || 3;
+      syncCountUI(Math.min(30, current + 1), true);
+    });
+  }
+
+  presetChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      syncCountUI(chip.dataset.count, true);
+    });
+  });
+
+  if (qCountInput) {
+    qCountInput.addEventListener("input", () => {
+      if (qCountInput.value.trim() !== "") {
+        syncCountUI(qCountInput.value, false);
+      }
+    });
+    qCountInput.addEventListener("change", () => {
+      syncCountUI(qCountInput.value, true);
+    });
+  }
+
+  // Retry wiring
   let __retryResolve = null;
   let __retryRequested = false;
-  if (retryBtn)
+  if (retryBtn) {
     retryBtn.addEventListener("click", () => {
       __retryRequested = true;
       if (__retryResolve) __retryResolve();
     });
-  if (cancelBtn)
+  }
+  if (cancelBtn) {
     cancelBtn.addEventListener("click", () => {
       __retryRequested = false;
       if (__retryResolve) __retryResolve();
-    }); // Difficulty buttons
+    });
+  }
 
+  // Difficulty buttons
   diffButtons.forEach((btn) =>
     btn.addEventListener("click", (e) => {
       const diff = e.currentTarget.dataset.diff;
       state.selectedDifficulty = diff;
       diffButtons.forEach((b) => b.classList.remove("selected"));
       e.currentTarget.classList.add("selected");
-      startScreen.classList.remove("selection-error"); // <-- MODIFIED: Remove red border on selection
-      const label = btnGenerate.querySelector(".btnLabel");
-      if (label) label.textContent = "Start Quiz";
+      startScreen.classList.remove("selection-error");
+      if (summaryDiff) {
+        summaryDiff.textContent = diff;
+        summaryDiff.classList.remove("muted");
+      }
+      setGenerateButtonLabels("Start Quiz");
     })
-  ); // Timer and UI helpers
+  );
 
-  let questionTimerId = null,
-    questionTimeLeft = 0;
+  if (startQuizBtn) {
+    startQuizBtn.addEventListener("click", () => {
+      if (btnGenerate) btnGenerate.click();
+    });
+  }
+
+  // Timer and UI helpers
+  let questionTimerId = null;
+  let questionTimeLeft = 0;
   const timerProgressEl = document.getElementById("timerProgress");
   const questionTimerText = document.getElementById("questionTimerText");
+
   function startQuestionTimer(seconds) {
     stopQuestionTimer();
     questionTimeLeft = Math.max(5, Math.floor(seconds));
-    if (questionTimerText)
+    if (questionTimerText) {
       questionTimerText.textContent = String(questionTimeLeft);
-    if (timerProgressEl) timerProgressEl.style.strokeDashoffset = "0";
+    }
     const circumference = 2 * Math.PI * 20;
-    if (timerProgressEl)
+    if (timerProgressEl) {
       timerProgressEl.style.strokeDasharray = String(circumference);
+      timerProgressEl.style.strokeDashoffset = "0";
+      timerProgressEl.style.stroke = "var(--accent)";
+    }
     const startTs = Date.now();
     questionTimerId = setInterval(() => {
       const elapsed = Math.floor((Date.now() - startTs) / 1000);
@@ -274,6 +370,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const pct = left / Math.max(1, questionTimeLeft);
         const offset = Math.round((1 - pct) * circumference);
         timerProgressEl.style.strokeDashoffset = String(offset);
+        if (pct <= 0.18) {
+          timerProgressEl.style.stroke = "var(--danger)";
+        } else if (pct <= 0.4) {
+          timerProgressEl.style.stroke = "var(--warning)";
+        } else {
+          timerProgressEl.style.stroke = "var(--accent)";
+        }
       }
       if (left <= 0) {
         stopQuestionTimer();
@@ -284,6 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }, 250);
   }
+
   function stopQuestionTimer() {
     if (questionTimerId) clearInterval(questionTimerId);
     questionTimerId = null;
@@ -291,21 +395,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function startTimer() {
     clearInterval(state.timerId);
+    if (timerPill) timerPill.classList.toggle("low", state.timeLeft <= 30);
     timerEl.textContent = formatTime(state.timeLeft);
     state.timerId = setInterval(() => {
-      state.timeLeft -= 1;
+      state.timeLeft = Math.max(0, state.timeLeft - 1);
       timerEl.textContent = formatTime(state.timeLeft);
+      if (timerPill) timerPill.classList.toggle("low", state.timeLeft <= 30);
       if (state.timeLeft <= 0) {
         clearInterval(state.timerId);
         submitQuiz();
       }
     }, 1000);
   }
+
   function formatTime(sec) {
-    const m = Math.floor(sec / 60)
+    const safeSec = Math.max(0, Math.floor(sec));
+    const m = Math.floor(safeSec / 60)
       .toString()
       .padStart(2, "0");
-    const s = Math.floor(sec % 60)
+    const s = Math.floor(safeSec % 60)
       .toString()
       .padStart(2, "0");
     return `${m}:${s}`;
@@ -314,15 +422,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function getDurationForQuestions(numQuestions) {
     if (numQuestions >= 0 && numQuestions <= 3) {
       return 3 * 60;
-    }else if (numQuestions >  3 && numQuestions <= 5 ) {
+    } else if (numQuestions > 3 && numQuestions <= 5) {
       return 5 * 60;
-    }
-     else if (numQuestions > 5 && numQuestions <= 10) {
+    } else if (numQuestions > 5 && numQuestions <= 10) {
       return 10 * 60;
     } else if (numQuestions > 10 && numQuestions <= 20) {
       return 20 * 60;
-    } else if (numQuestions > 30) {
-      return 30 * 60;
     } else {
       return 30 * 60;
     }
@@ -330,7 +435,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function startQuiz(questions, durationSeconds) {
     if (quizApp) quizApp.hidden = false;
-     if (resultEl) resultEl.hidden = true; 
+    if (quizStage) quizStage.hidden = false;
+    if (resultEl) {
+      resultEl.hidden = true;
+      resultEl.innerHTML = "";
+    }
+    const diff = state.selectedDifficulty || "medium";
+    if (activeDiffBadge) {
+      activeDiffBadge.textContent = diff;
+      activeDiffBadge.className = `diff-badge ${diff}`;
+    }
+    if (timerPill) timerPill.classList.remove("low");
     state.questions = questions.slice();
     state.current = 0;
     state.selections = {};
@@ -339,11 +454,6 @@ document.addEventListener("DOMContentLoaded", () => {
     totalNum.textContent = state.questions.length;
     updateUI();
     startTimer();
-    const per = Math.max(
-      8,
-      Math.floor(state.duration / Math.max(1, state.questions.length))
-    );
-    startQuestionTimer(per);
   }
 
   function updateUI() {
@@ -352,32 +462,55 @@ document.addEventListener("DOMContentLoaded", () => {
     questionText.textContent = q ? q.question : "No question";
     choicesEl.innerHTML = "";
     const total = state.questions.length || 1;
-    const pct = Math.round((state.current / total) * 100);
+    const pct = Math.round(((state.current + 1) / total) * 100);
     const pb = document.getElementById("progressBar");
     if (pb) pb.style.width = pct + "%";
+
     if (!q) {
       prevBtn.disabled = true;
       nextBtn.disabled = true;
       submitBtn.disabled = true;
       return;
     }
+
     q.choices.forEach((c, idx) => {
       const li = document.createElement("li");
       li.tabIndex = 0;
       li.setAttribute("role", "button");
-      li.dataset.index = idx;
-      li.innerHTML = c.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      if (state.selections[q.id] === idx) li.classList.add("selected");
+      li.dataset.index = String(idx);
+      const isSelected = state.selections[q.id] === idx;
+      li.setAttribute("aria-pressed", String(isSelected));
+      if (isSelected) li.classList.add("selected");
+
+      const letterEl = document.createElement("span");
+      letterEl.className = "choice-letter";
+      letterEl.textContent = String.fromCharCode(65 + idx);
+
+      const textEl = document.createElement("span");
+      textEl.className = "choice-text";
+      textEl.textContent = c;
+
+      const radioEl = document.createElement("span");
+      radioEl.className = "choice-radio";
+      radioEl.setAttribute("aria-hidden", "true");
+
+      li.append(letterEl, textEl, radioEl);
+
       li.addEventListener("click", () => selectChoice(q.id, idx));
       li.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") selectChoice(q.id, idx);
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectChoice(q.id, idx);
+        }
       });
       choicesEl.appendChild(li);
     });
+
     prevBtn.disabled = state.current === 0;
     nextBtn.disabled = state.current === state.questions.length - 1;
     submitBtn.disabled =
       Object.keys(state.selections).length !== state.questions.length;
+
     const per = Math.max(
       8,
       Math.floor(state.duration / Math.max(1, state.questions.length))
@@ -387,33 +520,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function selectChoice(qid, idx) {
     state.selections[qid] = idx;
-    updateUI();
+    const items = choicesEl.querySelectorAll("li");
+    items.forEach((li, i) => {
+      const selected = i === idx;
+      li.classList.toggle("selected", selected);
+      li.setAttribute("aria-pressed", String(selected));
+    });
+    submitBtn.disabled =
+      Object.keys(state.selections).length !== state.questions.length;
   }
+
   prevBtn.addEventListener("click", () => {
-    if (state.current > 0) state.current -= 1;
-    updateUI();
+    if (state.current > 0) {
+      state.current -= 1;
+      updateUI();
+    }
   });
+
   nextBtn.addEventListener("click", () => {
-    if (state.current < state.questions.length - 1) state.current += 1;
-    updateUI();
+    if (state.current < state.questions.length - 1) {
+      state.current += 1;
+      updateUI();
+    }
   });
+
   submitBtn.addEventListener("click", () => submitQuiz());
 
   const difficultyMap = {
     easy: { questions: sampleQuestions },
     medium: { questions: sampleQuestions },
     hard: { questions: sampleQuestions },
-  }; // Generate button flow
+  };
 
+  // Generate button flow
   btnGenerate.addEventListener("click", () => {
     if (!state.selectedDifficulty) {
       startScreen.classList.add("pulse");
       startScreen.classList.add("selection-error");
       setTimeout(() => {
         startScreen.classList.remove("pulse");
-      }, 1000);
+      }, 650);
       return;
-    } // --- MODIFICATION 1: Create a unique ID for this specific quiz attempt ---
+    }
 
     currentQuizAttemptId++;
     const thisAttemptId = currentQuizAttemptId;
@@ -421,17 +569,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const cfg = difficultyMap[state.selectedDifficulty] || difficultyMap.medium;
     const count = Math.max(
       1,
-      Math.min(50, parseInt(qCountInput.value || "3", 10))
+      Math.min(30, parseInt(qCountInput.value || "3", 10) || 3)
     );
+    syncCountUI(count, true);
     const duration = getDurationForQuestions(count);
 
+    clearInterval(state.timerId);
+    stopQuestionTimer();
+
     startScreen.hidden = true;
-  if (resultEl) {
-  resultEl.hidden = true;             
-    resultEl.innerHTML = "";            
-}
-if (loaderWrap) loaderWrap.hidden = false;
-    if (loaderWrap) loaderWrap.hidden = false; // if (overlayLoader) overlayLoader.hidden = false; // <-- REMOVED THIS LINE
+    if (quizApp) quizApp.hidden = true;
+    if (resultEl) {
+      resultEl.hidden = true;
+      resultEl.innerHTML = "";
+    }
+    if (overlayPanel) overlayPanel.hidden = true;
+    if (loaderWrap) loaderWrap.hidden = false;
+
     (async () => {
       const LOAD_MS = 6000;
       const startTs = Date.now();
@@ -448,12 +602,13 @@ if (loaderWrap) loaderWrap.hidden = false;
 
       const doFetchAttempt = async () => {
         let remote = null;
-        if (SANITY_CONFIG.projectId)
+        if (SANITY_CONFIG.projectId) {
           remote = await fetchMcqsFromSanity(
             state.selectedDifficulty,
             count,
             LOAD_MS
           );
+        }
         if (!remote || (Array.isArray(remote) && remote.length === 0)) {
           const ot = await fetchFromOpenTDB(
             state.selectedDifficulty,
@@ -466,7 +621,7 @@ if (loaderWrap) loaderWrap.hidden = false;
       };
 
       try {
-        btnGenerate.disabled = true;
+        setGenerateButtonsDisabled(true);
         logDiag("Start fetch");
         const fetchPromise = doFetchAttempt();
         const timeoutPromise = new Promise((res) => setTimeout(res, LOAD_MS));
@@ -474,6 +629,8 @@ if (loaderWrap) loaderWrap.hidden = false;
           fetchPromise.then((r) => ({ type: "done", value: r })),
           timeoutPromise.then(() => ({ type: "timeout" })),
         ]);
+
+        if (thisAttemptId !== currentQuizAttemptId) return;
 
         if (race.type === "done") {
           const remote = race.value;
@@ -486,6 +643,8 @@ if (loaderWrap) loaderWrap.hidden = false;
             waitForUser().then(() => ({ type: "user" })),
           ]);
           hideRetry();
+          if (thisAttemptId !== currentQuizAttemptId) return;
+
           if (winner.type === "done") {
             const remote = winner.value;
             if (remote && remote.length) {
@@ -500,6 +659,7 @@ if (loaderWrap) loaderWrap.hidden = false;
           __retryResolve = null;
           if (userWantsRetry) {
             const second = await doFetchAttempt();
+            if (thisAttemptId !== currentQuizAttemptId) return;
             if (second && second.length) {
               startQuiz(second, duration);
               return;
@@ -509,19 +669,22 @@ if (loaderWrap) loaderWrap.hidden = false;
         }
       } catch (err) {
         console.warn("Fetch error", err);
-        startQuiz(buildQuestions(cfg.questions, count), duration);
+        if (thisAttemptId === currentQuizAttemptId) {
+          startQuiz(buildQuestions(cfg.questions, count), duration);
+        }
       } finally {
         const elapsed = Date.now() - startTs;
         const remaining = Math.max(0, LOAD_MS - elapsed);
-        await new Promise((r) => setTimeout(r, remaining)); // --- MODIFICATION 2: Check if this is still the active quiz attempt before hiding the loader ---
+        await new Promise((r) => setTimeout(r, remaining));
 
         if (thisAttemptId === currentQuizAttemptId) {
-          if (loaderWrap) loaderWrap.hidden = true; // if (overlayLoader) overlayLoader.hidden = true; // <-- REMOVED THIS LINE
-          btnGenerate.disabled = false;
+          if (loaderWrap) loaderWrap.hidden = true;
+          setGenerateButtonsDisabled(false);
         }
       }
     })();
   });
+
   resetBtn.addEventListener("click", () => {
     currentQuizAttemptId++;
     clearInterval(state.timerId);
@@ -530,122 +693,144 @@ if (loaderWrap) loaderWrap.hidden = false;
     state.selections = {};
     state.current = 0;
     state.timeLeft = 0;
-    if (loaderWrap) loaderWrap.hidden = true; // if (overlayLoader) overlayLoader.hidden = true; // <-- REMOVED THIS LINE
-    if (overlayPanel) overlayPanel.hidden = true; // Hide this panel
-    btnGenerate.disabled = false;
+    if (loaderWrap) loaderWrap.hidden = true;
+    if (overlayPanel) overlayPanel.hidden = true;
+    setGenerateButtonsDisabled(false);
+    if (timerPill) timerPill.classList.remove("low");
     totalNum.textContent = "0";
     currentNum.textContent = "0";
     timerEl.textContent = formatTime(0);
+    if (quizStage) quizStage.hidden = false;
     resultEl.hidden = true;
+    resultEl.innerHTML = "";
     quizApp.hidden = true;
     startScreen.hidden = false;
-    const label = btnGenerate.querySelector(".btnLabel");
-    if (label) label.textContent = "Generate Quiz";
+    setGenerateButtonLabels(
+      state.selectedDifficulty ? "Start Quiz" : "Generate Quiz"
+    );
   });
 
-  function submitQuiz() {clearInterval(state.timerId);
-    stopQuestionTimer();
+  function submitQuiz() {
+    clearInterval(state.timerId);
+    stopQuestionTimer();
 
-    const total = state.questions.length;
-    let correct = 0;
-    const reviewHtml = state.questions
-      .map((q, i) => {
-        const userIdx = state.selections[q.id];
-        const correctIdx = q.answer;
-        const userAnswer =
-          userIdx !== undefined ? q.choices[userIdx] : "No Answer";
-        const correctAnswer = q.choices[correctIdx];
-        const isCorrect = userIdx === correctIdx;
+    const total = state.questions.length;
+    let correct = 0;
+    const reviewHtml = state.questions
+      .map((q, i) => {
+        const userIdx = state.selections[q.id];
+        const correctIdx = q.answer;
+        const userAnswer =
+          userIdx !== undefined ? q.choices[userIdx] : "No answer selected";
+        const correctAnswer = q.choices[correctIdx];
+        const isCorrect = userIdx === correctIdx;
 
-        if (isCorrect) correct += 1;
+        if (isCorrect) correct += 1;
 
-        const sanitize = (s) => s.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        if (isCorrect) {
+          return `
+            <div class="answer-item">
+              <div class="answer-head">
+                <p class="question">${i + 1}. ${escapeHtml(q.question)}</p>
+                <span class="answer-badge correct">Correct</span>
+              </div>
+              <p class="your-answer correct">Your answer: ${escapeHtml(
+                userAnswer
+              )}</p>
+            </div>
+          `;
+        }
+        return `
+          <div class="answer-item is-incorrect">
+            <div class="answer-head">
+              <p class="question">${i + 1}. ${escapeHtml(q.question)}</p>
+              <span class="answer-badge incorrect">Incorrect</span>
+            </div>
+            <p class="your-answer incorrect">Your answer: ${escapeHtml(
+              userAnswer
+            )}</p>
+            <p class="correct-answer">Correct answer: ${escapeHtml(
+              correctAnswer
+            )}</p>
+          </div>
+        `;
+      })
+      .join("");
 
-        if (isCorrect) {
-          return `
-            <div class="answer-item">
-              <p class="question">${i + 1}. ${sanitize(q.question)}</p>
-              <p class="your-answer correct">Your Answer: ${sanitize(
-                userAnswer
-              )} ✔</p>
-            </div>
-          `;
-        } else {
-          return `
-            <div class="answer-item">
-              <p class="question">${i + 1}. ${sanitize(q.question)}</p>
-              <p class="your-answer incorrect">Your Answer: ${sanitize(
-                userAnswer
-              )} ✘</p>
-              <p class="correct-answer">Correct Answer: ${sanitize(
-                correctAnswer
-              )}</p>
-            </div>
-          `;
-        }
-      })
-      .join("");
+    const incorrect = Math.max(0, total - correct);
+    const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
+    let message = "Good Effort!";
+    let scoreClass = "score-visual mid";
 
-    const percentage = total > 0 ? (correct / total) * 100 : 0;
-    let message = "Good Effort!";
-    let scoreClass = "score-visual";
+    if (percentage === 100) {
+      message = "Perfect Score!";
+      scoreClass = "score-visual";
+    } else if (percentage >= 70) {
+      message = "Great Job!";
+      scoreClass = "score-visual";
+    } else if (percentage < 40) {
+      message = "Keep Practicing!";
+      scoreClass = "score-visual low";
+    }
 
-    if (percentage === 100) {
-      message = "Perfect Score!";
-    } else if (percentage >= 70) {
-      message = "Great Job!";
-    } else if (percentage < 40) {
-      message = "Keep Practicing!";
-      scoreClass += " low";
-    }
+    if (quizStage) quizStage.hidden = true;
+    resultEl.hidden = false;
+    resultEl.innerHTML = `
+      <div class="result-card">
+        <span class="result-eyebrow">Assessment Summary</span>
+        <h1>Quiz Complete</h1>
+        <div class="${scoreClass}">${correct}/${total}</div>
+        <p class="performance-message">${message}</p>
 
-    resultEl.hidden=false;
-    resultEl.innerHTML = `
-      <div class="result-card">
-        <h1>Quiz Complete!</h1>
-        <div class="${scoreClass}">${correct}/${total}</div>
-        <p class="performance-message">${message}</p>
-        
-        <div class="cta-buttons">
-          <button id="homeBtn" class="cta-secondary">Home</button>
-          <button id="retryBtnNew" class="cta-primary">Retry Quiz</button>
-        </div>
-        
-        <button class="review-toggle" id="reviewToggleBtn">
-          Review Your Answers ▼
-        </button>
+        <div class="result-stats">
+          <span>Accuracy <strong>${percentage}%</strong></span>
+          <span>Correct <strong>${correct}</strong></span>
+          <span>Incorrect <strong>${incorrect}</strong></span>
+        </div>
 
-        <div class="answers-list" id="reviewSection" style="display: none;">
-          ${reviewHtml}
-        </div>
-    </div>
-    `;
+        <div class="cta-buttons">
+          <button id="homeBtn" type="button" class="btn secondary cta-secondary">Home</button>
+          <button id="retryBtnNew" type="button" class="btn primary cta-primary">Retry Quiz</button>
+        </div>
 
-    document.getElementById("retryBtnNew").addEventListener("click", () => {
-      if (resetBtn) resetBtn.click();
-    });
-    document.getElementById("homeBtn").addEventListener("click", () => {
-      if (resetBtn) resetBtn.click();
-    });
-    document.getElementById("reviewToggleBtn").addEventListener("click", toggleReview);
+        <button type="button" class="review-toggle" id="reviewToggleBtn" aria-expanded="false">
+          Review Answers (${total})
+        </button>
 
-    prevBtn.disabled = true;
-    nextBtn.disabled = true;
-    submitBtn.disabled = true;
-}
-function toggleReview() {
-  const reviewSection = document.getElementById("reviewSection");
-  const toggleButton = document.getElementById("reviewToggleBtn");
-  if (!reviewSection || !toggleButton) return;
+        <div class="answers-list" id="reviewSection" hidden>
+          ${reviewHtml}
+        </div>
+      </div>
+    `;
 
-  if (
-    reviewSection.style.display === "none" ||
-    reviewSection.style.display === ""
-  ) {
-    reviewSection.style.display = "block";
-    toggleButton.innerHTML = "Hide Answers ▲";
-  } else {
-    reviewSection.style.display = "none";
-    toggleButton.innerHTML = "Review Your Answers ▼";
+    document.getElementById("retryBtnNew").addEventListener("click", () => {
+      startQuiz(state.questions, state.duration);
+    });
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      if (resetBtn) resetBtn.click();
+    });
+    document
+      .getElementById("reviewToggleBtn")
+      .addEventListener("click", () => toggleReview(total));
+
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+    submitBtn.disabled = true;
   }
-}});
+
+  function toggleReview(total) {
+    const reviewSection = document.getElementById("reviewSection");
+    const toggleButton = document.getElementById("reviewToggleBtn");
+    if (!reviewSection || !toggleButton) return;
+
+    const isHidden = reviewSection.hidden;
+    reviewSection.hidden = !isHidden;
+    toggleButton.setAttribute("aria-expanded", String(isHidden));
+    toggleButton.textContent = isHidden
+      ? "Hide Answers"
+      : `Review Answers (${total})`;
+  }
+
+  // Initialize summary display on load
+  syncCountUI(qCountInput ? qCountInput.value : 3, true);
+});

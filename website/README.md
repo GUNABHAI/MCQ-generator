@@ -1,17 +1,35 @@
-# My Website
+# MCQ Test Website (`website/`)
 
-A simple static website scaffold with HTML, CSS, and JavaScript.
+This directory contains the static frontend source files for **MCQ Test — BGS Studios**, a client-side multiple-choice quiz application built with vanilla HTML, CSS, and JavaScript.
 
-Getting started
+For the full project overview, architecture, timer/scoring behavior, and repository structure, see the [root README](../README.md).
 
-- Open `index.html` in your browser.
-- Or run a simple dev server (recommended):
+## Files
 
-  - With Python 3: `python -m http.server 8000`
-  - With Node.js (install live-server): `npx live-server --port=8000`
+| File | Purpose |
+| --- | --- |
+| `index.html` | Semantic markup for the header, start configuration card (`#startScreen`), quiz stage (`#quizApp`), loader overlay (`#loaderWrap`), results area (`#result`), and footer |
+| `css/styles.css` | Responsive dark-slate theme, CSS custom properties, card/choice states, SVG timer styling, and `@media (max-width: 640px)` mobile rules |
+| `js/script.js` | Quiz state management, OpenTDB & optional Sanity fetching, local `sampleQuestions` fallback, total/per-question timers, scoring, and answer review |
+| `assets/logo.png` | BGS Studios brand logo (`656x587` PNG) used in the header badge and loading modal |
+| `.gitignore` | Ignore rules for `node_modules/`, `.env`, `.DS_Store`, `dist/`, `.idea/`, and `.vscode/` |
 
-Files
+## Running Locally
 
-- `index.html` — main HTML page
-- `css/styles.css` — styles
-- `js/script.js` — JavaScript behaviors
+Run any static HTTP server from inside this `website/` directory so relative asset paths (`css/styles.css`, `js/script.js`, `assets/logo.png`) resolve cleanly:
+
+```bash
+# Python 3
+python -m http.server 8000
+
+# Node.js
+npx live-server --port=8000
+```
+
+You can also open `index.html` directly in a browser, or use the VS Code Live Server extension (configured on port `5501` in `../.vscode/settings.json`).
+
+## Question Sources (`js/script.js`)
+
+1. **Sanity CMS (Optional):** Configured via `SANITY_CONFIG` (`projectId` is empty `""` by default).
+2. **Open Trivia Database (`OPENTDB_URLS`):** Fetches multiple-choice questions (`category=18` Computer Science first, falling back to any-category difficulty queries).
+3. **Offline Fallback (`sampleQuestions`):** 3 built-in HTML/CSS/JavaScript questions repeated via `buildQuestions()` whenever remote requests fail, are cancelled, or return fewer items than requested.
