@@ -28,9 +28,9 @@ A lightweight, responsive multiple-choice quiz web application built with vanill
 ## Tech Stack
 
 - **Markup:** Semantic HTML5
-- **Styling:** CSS3 (light/dark frosted-glass CSS custom properties, `backdrop-filter` glass components, Flexbox, Grid, responsive media queries, `prefers-reduced-motion` support)
+- **Styling:** CSS3 (light/dark frosted-glass CSS custom properties, `backdrop-filter` glass components, animated ambient gradients, Flexbox, Grid, responsive media queries, `prefers-reduced-motion` support)
 - **Logic:** Vanilla JavaScript (ES6+, Fetch API, `AbortController`, `localStorage`, DOM APIs)
-- **Typography:** Native system UI sans-serif and monospace stacks (`tabular-nums`)
+- **Typography:** Google Fonts (`Plus Jakarta Sans` for headings, `Inter` for UI copy, `JetBrains Mono` for timers and scores) with system font fallbacks
 - **External APIs (Client-Side):**
   - [Open Trivia Database API](https://opentdb.com/) (`opentdb.com`)
   - [Sanity Content Lake Query API](https://www.sanity.io/) (optional, unconfigured by default)
