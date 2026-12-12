@@ -73,22 +73,22 @@ When a user clicks **Generate Quiz** / **Start Quiz** in `website/js/script.js`:
 
 ### Quiz Duration (`getDurationForQuestions`)
 
-| Question Count | Total Time Limit |
-| --- | --- |
-| `1` – `3` | `03:00` (3 minutes) |
-| `4` – `5` | `05:00` (5 minutes) |
-| `6` – `10` | `10:00` (10 minutes) |
-| `11` – `20` | `20:00` (20 minutes) |
+| Question Count          | Total Time Limit     |
+| ----------------------- | -------------------- |
+| `1` – `3`               | `03:00` (3 minutes)  |
+| `4` – `5`               | `05:00` (5 minutes)  |
+| `6` – `10`              | `10:00` (10 minutes) |
+| `11` – `20`             | `20:00` (20 minutes) |
 | `21` – `30` (or `> 20`) | `30:00` (30 minutes) |
 
 ### Performance Feedback (`submitQuiz`)
 
-| Accuracy | Displayed Message |
-| --- | --- |
-| `100%` | `Perfect Score!` |
-| `70%` – `99%` | `Great Job!` |
-| `40%` – `69%` | `Good Effort!` |
-| `< 40%` | `Keep Practicing!` |
+| Accuracy      | Displayed Message  |
+| ------------- | ------------------ |
+| `100%`        | `Perfect Score!`   |
+| `70%` – `99%` | `Great Job!`       |
+| `40%` – `69%` | `Good Effort!`     |
+| `< 40%`       | `Keep Practicing!` |
 
 ## Getting Started
 
@@ -100,7 +100,6 @@ When a user clicks **Generate Quiz** / **Start Quiz** in `website/js/script.js`:
    ```
 
 2. Serve the `website/` directory using any static server (or open `website/index.html` directly in your browser):
-
    - **Python 3:**
 
      ```bash
@@ -136,7 +135,6 @@ Sanity documents should match one of the queried `_type` values (`cseMcq`, `mcq`
 
 **Bora Gunasekhar (BGS Studios)**
 
-- GitHub: [github.com/GUNABHAI](https://github.com/GUNABHAI)
+- GitHub: [github.com/gunasekharbora](https://github.com/gunasekharbora)
 - LinkedIn: [linkedin.com/in/bora-gunasekhar-a7ba44373](https://www.linkedin.com/in/bora-gunasekhar-a7ba44373/)
-- YouTube: [youtube.com/@GUNA272](https://www.youtube.com/@GUNA272)
-- Facebook: [facebook.com/share/172CD00Aei](https://www.facebook.com/share/172CD00Aei/)
+- YouTube: [youtube.com/@ELITEX](https://www.youtube.com/channel/UCjmz7jTdnK28GJ8ektQrgeQ)
