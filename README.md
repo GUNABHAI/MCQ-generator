@@ -135,6 +135,6 @@ Sanity documents should match one of the queried `_type` values (`cseMcq`, `mcq`
 
 **Bora Gunasekhar (BGS Studios)**
 
-- GitHub: [github.com/gunasekharbora](https://github.com/gunasekharbora)
+- GitHub: [github.com/GUNABHAI](https://github.com/gunasekharbora)
 - LinkedIn: [linkedin.com/in/bora-gunasekhar-a7ba44373](https://www.linkedin.com/in/bora-gunasekhar-a7ba44373/)
-- YouTube: [youtube.com/@ELITEX](https://www.youtube.com/channel/UCjmz7jTdnK28GJ8ektQrgeQ)
+- YouTube: [youtube.com/@GUNA272](https://www.youtube.com/channel/UCjmz7jTdnK28GJ8ektQrgeQ)
