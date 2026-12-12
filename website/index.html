@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,9 +7,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("mcq_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 
@@ -21,32 +29,53 @@
           <img src="assets/logo.png" alt="BGS Studios logo" />
         </div>
         <div class="brand-text">
-          <span class="brand-title">MCQ TEST</span>
+          <span class="brand-title">MCQ Test</span>
           <span class="brand-sub">BGS Studios</span>
         </div>
       </div>
 
-      <nav aria-label="Primary actions">
+      <nav class="header-actions" aria-label="Header controls">
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle color theme"
+        >
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="theme-label">Dark</span>
+        </button>
+
         <button id="btnGenerate" class="nav-cta" type="button">
           <span class="btnLabel">Generate Quiz</span>
           <span class="arrowWrap" aria-hidden="true">
             <svg
               class="arrow"
-              width="18"
-              height="18"
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
               fill="none"
-              xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                d="M5 12h14"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M13 6l6 6-6 6"
+                d="M5 12h14M13 6l6 6-6 6"
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
@@ -63,10 +92,9 @@
     <!-- Start screen: configure difficulty and question count -->
     <section id="startScreen" class="start-screen" aria-labelledby="startTitle">
       <div class="start-head">
-        <span class="eyebrow">Assessment Builder</span>
-        <h1 id="startTitle">Configure your quiz</h1>
+        <h1 id="startTitle">Start a New Quiz</h1>
         <p class="start-subtitle">
-          Choose a difficulty level and number of questions to begin a timed session.
+          Select a difficulty level and number of questions to begin your timed practice session.
         </p>
       </div>
 
@@ -80,30 +108,30 @@
       </p>
 
       <div class="section-block">
-        <span class="field-label">Difficulty level</span>
+        <span class="field-label">Difficulty</span>
         <div class="difficulty" role="group" aria-label="Difficulty level">
           <button type="button" class="diffBtn" data-diff="easy">
             <span class="diff-top">
-              <span class="diff-dot easy" aria-hidden="true"></span>
               <span class="diff-name">Easy</span>
+              <span class="diff-check" aria-hidden="true"></span>
             </span>
-            <span class="diff-desc">Core concepts &amp; fundamentals</span>
+            <span class="diff-desc">Core concepts and fundamentals</span>
           </button>
 
           <button type="button" class="diffBtn" data-diff="medium">
             <span class="diff-top">
-              <span class="diff-dot medium" aria-hidden="true"></span>
               <span class="diff-name">Medium</span>
+              <span class="diff-check" aria-hidden="true"></span>
             </span>
-            <span class="diff-desc">Applied logic &amp; problem solving</span>
+            <span class="diff-desc">Applied logic and problem solving</span>
           </button>
 
           <button type="button" class="diffBtn" data-diff="hard">
             <span class="diff-top">
-              <span class="diff-dot hard" aria-hidden="true"></span>
               <span class="diff-name">Hard</span>
+              <span class="diff-check" aria-hidden="true"></span>
             </span>
-            <span class="diff-desc">Deep knowledge &amp; edge cases</span>
+            <span class="diff-desc">Advanced topics and edge cases</span>
           </button>
         </div>
       </div>
@@ -150,12 +178,12 @@
 
         <div class="session-summary" aria-live="polite">
           <div class="summary-item">
-            <span class="summary-label">Difficulty</span>
-            <span id="summaryDiff" class="summary-value muted">Not selected</span>
+            <span class="summary-label">Selected difficulty</span>
+            <span id="summaryDiff" class="summary-value muted">None selected</span>
           </div>
           <div class="summary-divider" aria-hidden="true"></div>
           <div class="summary-item">
-            <span class="summary-label">Time limit</span>
+            <span class="summary-label">Total time limit</span>
             <span id="summaryTime" class="summary-value">03:00</span>
           </div>
         </div>
@@ -164,21 +192,6 @@
       <div class="start-actions">
         <button id="startQuizBtn" type="button" class="btn primary start-cta">
           <span class="startCtaLabel">Generate Quiz</span>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M5 12h14M13 6l6 6-6 6"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
         </button>
       </div>
     </section>
@@ -190,7 +203,7 @@
           <div class="quiz-status">
             <span id="activeDiffBadge" class="diff-badge">Medium</span>
             <div id="qCounter" class="counter">
-              Question <span id="currentNum">0</span> / <span id="totalNum">0</span>
+              Question <span id="currentNum">0</span> of <span id="totalNum">0</span>
             </div>
           </div>
 
@@ -279,8 +292,8 @@
             <div class="spinner-ring"></div>
             <img src="assets/logo.png" alt="" class="loader-logo" />
           </div>
-          <h3 id="loaderTitle" class="loader">Preparing your assessment</h3>
-          <p class="loader-sub">Curating questions from BGS Studios...</p>
+          <h3 id="loaderTitle" class="loader">Loading quiz questions</h3>
+          <p class="loader-sub">Fetching questions from BGS Studios...</p>
         </div>
 
         <div id="overlayPanel" class="overlay-panel" hidden>
@@ -305,7 +318,7 @@
       <ul class="social" aria-label="Social media links">
         <li data-tooltip="YouTube" style="--bg: #ff0000">
           <a
-            href="https://www.youtube.com/@AuViROx-elite"
+            href="https://www.youtube.com/@GUNA272"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="YouTube"
@@ -327,9 +340,9 @@
             </svg>
           </a>
         </li>
-        <li data-tooltip="GitHub" style="--bg: #238636">
+        <li data-tooltip="GitHub" style="--bg: #24292f">
           <a
-            href="https://in.linkedin.com/in/bora-gunasekhar-a7ba44373"
+            href="https://github.com/GUNABHAI"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
